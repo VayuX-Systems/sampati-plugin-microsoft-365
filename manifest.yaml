@@ -1,0 +1,76 @@
+schema_version: "1.0.0"
+id: "microsoft.m365"
+name: "Microsoft 365"
+version: "0.1.0"
+plugin_type: "platform"
+sdk_version: ">=0.1.0,<0.2.0"
+runtime: "node"
+entrypoint: "src/plugin.js"
+command: ["node", "src/plugin.js"]
+description: "Official Sampati platform plugin for Microsoft 365 — collects read-only MFA, user, Conditional Access, external sharing, and directory audit-log evidence via Microsoft Graph."
+author: "VayuX Systems LLP"
+license: "MIT"
+homepage: "https://github.com/VayuX-Systems/sampati-plugin-microsoft-365"
+permissions:
+  - scope: "Organization.Read.All"
+    reason: "Read tenant metadata for health check and scoping."
+    read_only: true
+  - scope: "User.Read.All"
+    reason: "Inventory users, account status, guest accounts, and sign-in recency."
+    read_only: true
+  - scope: "UserAuthenticationMethod.Read.All"
+    reason: "Read MFA registration details for users and admins."
+    read_only: true
+  - scope: "Policy.Read.All"
+    reason: "Inspect Conditional Access policies for MFA and access controls."
+    read_only: true
+  - scope: "AuditLog.Read.All"
+    reason: "Verify directory audit logging and collect recent event metadata."
+    read_only: true
+  - scope: "SharePointTenantSettings.Read.All"
+    reason: "Inspect external sharing configuration in SharePoint Online."
+    read_only: true
+provides_evidence_types:
+  - "identity_config"
+  - "access_control_config"
+  - "logging_config"
+  - "security_config"
+config_schema:
+  - name: "tenant_id"
+    label: "Entra Tenant ID"
+    type: "string"
+    description: "Directory (tenant) ID from Microsoft Entra ID."
+    required: true
+    placeholder: "00000000-0000-0000-0000-000000000000"
+  - name: "client_id"
+    label: "App Registration Client ID"
+    type: "string"
+    description: "Application (client) ID for the read-only Entra ID app registration."
+    required: true
+    placeholder: "11111111-1111-1111-1111-111111111111"
+  - name: "graph_base_url"
+    label: "Microsoft Graph Base URL"
+    type: "url"
+    description: "Microsoft Graph v1.0 endpoint (defaults to global cloud)."
+    required: false
+    default: "https://graph.microsoft.com/v1.0"
+  - name: "login_base_url"
+    label: "Entra Login Base URL"
+    type: "url"
+    description: "Microsoft identity platform endpoint."
+    required: false
+    default: "https://login.microsoftonline.com"
+  - name: "dormant_days"
+    label: "Dormant Account Threshold (Days)"
+    type: "integer"
+    description: "Flag enabled users with no sign-in beyond this many days."
+    required: false
+    default: 90
+    min_value: 7
+    max_value: 365
+  - name: "client_secret"
+    label: "App Registration Client Secret"
+    type: "secret"
+    description: "Client secret for the read-only Entra ID app registration."
+    required: true
+    secret: true
