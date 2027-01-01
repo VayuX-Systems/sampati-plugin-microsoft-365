@@ -1,6 +1,5 @@
-node_modules/
-*.tgz
+target/
+bin/
 .DS_Store
 .env
 .env.*
-coverage/

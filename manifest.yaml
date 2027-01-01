@@ -1,12 +1,12 @@
 schema_version: "1.0.0"
 id: "microsoft.m365"
 name: "Microsoft 365"
-version: "0.1.0"
+version: "0.2.0"
 plugin_type: "platform"
 sdk_version: ">=0.1.0,<0.2.0"
-runtime: "node"
-entrypoint: "src/plugin.js"
-command: ["node", "src/plugin.js"]
+runtime: "binary"
+entrypoint: "bin/sampati-plugin-microsoft-365"
+command: ["./bin/sampati-plugin-microsoft-365"]
 description: "Official Sampati platform plugin for Microsoft 365 — collects read-only MFA, user, Conditional Access, external sharing, and directory audit-log evidence via Microsoft Graph."
 author: "VayuX Systems LLP"
 license: "MIT"
@@ -30,6 +30,9 @@ permissions:
   - scope: "SharePointTenantSettings.Read.All"
     reason: "Inspect external sharing configuration in SharePoint Online."
     read_only: true
+allowed_hosts:
+  - "graph.microsoft.com"
+  - "login.microsoftonline.com"
 provides_evidence_types:
   - "identity_config"
   - "access_control_config"
