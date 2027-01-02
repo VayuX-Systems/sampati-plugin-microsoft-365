@@ -1,4 +1,6 @@
-# sampati-plugin-microsoft-365
+<p align="center"><img src="https://raw.githubusercontent.com/Sampati-Plugins/.github/main/assets/sampati-banner.png" alt="Sampati — Compliance, Proven. 55+ verified plugins." width="100%"></p>
+
+# sampati-plugin-microsoft-365 — Microsoft 365
 
 Official MIT-licensed Sampati platform plugin (`microsoft.m365`) for **Microsoft 365** — collects read-only MFA, user inventory, Conditional Access, SharePoint external sharing, and directory audit-log evidence via Microsoft Graph.
 
@@ -32,3 +34,7 @@ See [docs/SETUP.md](docs/SETUP.md) for Entra ID App Registration setup and read-
 ## License
 
 MIT — © VayuX Systems LLP
+
+---
+
+<sub>The Microsoft 365 name is a trademark of its owner. Sampati is not affiliated with or endorsed by Microsoft 365.</sub>
